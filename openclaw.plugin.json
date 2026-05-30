@@ -1,0 +1,58 @@
+{
+  "id": "kokoro-rvc",
+  "name": "Kokoro-RVC",
+  "description": "Speech provider for a local Kokoro TTS + RVC voice conversion server",
+  "providers": ["kokoro-rvc"],
+  "contracts": {
+    "speechProviders": ["kokoro-rvc"]
+  },
+  "uiHints": {
+    "baseUrl": {
+      "label": "Base URL",
+      "placeholder": "http://127.0.0.1:7862"
+    },
+    "apiKey": {
+      "label": "API key",
+      "sensitive": true
+    },
+    "username": {
+      "label": "Username"
+    },
+    "password": {
+      "label": "Password",
+      "sensitive": true
+    },
+    "defaultVoice": {
+      "label": "Default Kokoro voice",
+      "placeholder": "am_eric"
+    },
+    "defaultSpeed": {
+      "label": "Default Kokoro speed"
+    },
+    "defaultIndexRate": {
+      "label": "Default RVC index rate"
+    },
+    "defaultProtect": {
+      "label": "Default RVC protect value"
+    },
+    "defaultPitch": {
+      "label": "Default RVC pitch shift"
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "baseUrl": { "type": "string" },
+      "apiKey": { "type": "string" },
+      "username": { "type": "string" },
+      "password": { "type": "string" },
+      "defaultVoice": { "type": "string" },
+      "defaultSpeed": { "type": "number" },
+      "defaultIndexRate": { "type": "number" },
+      "defaultProtect": { "type": "number" },
+      "defaultPitch": { "type": "number" },
+      "requestTimeoutMs": { "type": "number" }
+    }
+  }
+}

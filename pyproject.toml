@@ -1,0 +1,54 @@
+[project]
+name = "kokoro-rvc"
+version = "0.1.0"
+description = "Local Kokoro TTS to RVC voice-conversion HTTP service"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Slimelab AI" }]
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.27",
+  "pydantic>=2",
+  "numpy>=1.24,<2",
+  "soundfile>=0.12",
+]
+
+[project.optional-dependencies]
+kokoro = [
+  "kokoro-onnx>=0.5",
+]
+rvc = [
+  "inferrvc @ https://github.com/CircuitCM/RVC-inference/raw/main/dist/inferrvc-1.0-py3-none-any.whl",
+  "fairseq==0.12.2",
+  "faiss-cpu==1.7.3",
+  "pyworld",
+  "praat-parselmouth",
+  "torchcrepe",
+  "resampy",
+  "omegaconf==2.0.6",
+  "hydra-core==1.0.7",
+  "sacrebleu",
+  "bitarray",
+]
+dev = [
+  "pytest>=8",
+  "ruff>=0.6",
+]
+
+[project.scripts]
+kokoro-rvc = "kokoro_rvc.cli:main"
+
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["kokoro_rvc*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
